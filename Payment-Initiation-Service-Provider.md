@@ -127,3 +127,83 @@ Here is an example of a successful response:
   "providerId": "DemoBank"
 }
 ```
+Take note of the accessToken. It is used in the next step to get a list of all accounts that the end-user has with the selected provider.
+
+**Step 5**:
+The user’s account data can be accessed using the accessToken. Unattended logins can also be performed using the loginToken.
+Here is an example of how to fetch the user’s accounts:
+
+```bash
+curl https://api.nordicapigateway.com/v2/accounts \
+  -H 'X-Client-Id: <CLIENT_ID>' \
+  -H 'X-Client-Secret: <CLIENT_SECRET>' \
+  -H 'Authorization: Bearer <ACCESS_TOKEN>'
+```
+
+This endpoint produces a response that contains an overview of the end-user’s account with that provider. Refer to [Accounts Information](https://developer.mastercard.com/open-banking-europe/documentation/licensed/aiia-enterprise/accounts/account-information/) for more details.
+```json
+{
+  "accounts": [
+    {
+      "id": "nLyutqfV0vy0hIRIop6tCjEGzyePS2zn7QYv-JVOv0Q.0",
+      "providerId": "TestDataBank1",
+      "name": "Checking Account",
+      "number": {
+        "bbanType": "DK",
+        "bban": "0001-204386946",
+        "iban": "DK00000000000001204386946",
+        "card": null,
+        "bbanParsed": {
+          "bankCode": "0001",
+          "accountNumber": "204386946"
+        }
+      },
+      "bookedBalance": {
+        "value": -10880.26,
+        "currency": "DKK"
+      },
+      "availableBalance": null,
+      "type": "Consumption",
+      "features": {
+        "queryable": true,
+        "psdPaymentAccount": true,
+        "paymentFrom": true,
+        "paymentTo": true
+      }
+    },
+    {
+      "id": "T6t4Pk9uNDgiz7JCKcK3vis9dR3wH3-hR5bacmgHFBw.1",
+      "providerId": "TestDataBank1",
+      "name": "Direct Debit",
+      "number": {
+        "bbanType": "DK",
+        "bban": "0001-245787654",
+        "iban": "DK00000000000001245787654",
+        "card": null,
+        "bbanParsed": {
+          "bankCode": "0001",
+          "accountNumber": "245787654"
+        }
+      },
+      "bookedBalance": {
+        "value": 614.03,
+        "currency": "DKK"
+      },
+      "availableBalance": null,
+      "type": "Consumption",
+      "features": {
+        "queryable": true,
+        "psdPaymentAccount": true,
+        "paymentFrom": true,
+        "paymentTo": true
+      }
+    }
+  ],
+  "pagingToken": null
+}
+```
+
+
+A payment can be started with the majority of banks in [supported markets.](https://developer.mastercard.com/open-banking-europe/documentation/licensed/aiia-enterprise/production/supported-providers/)
+
+Our payments product enables you or your customers to receive payments from a consumer (for example, accept a payment made directly from a bank account in a webshop). Refer to the [Payments Initiation] guide for information on how to receive payments.
