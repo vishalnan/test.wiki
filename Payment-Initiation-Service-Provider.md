@@ -206,4 +206,21 @@ This endpoint produces a response that contains an overview of the end-user’s 
 
 A payment can be started with the majority of banks in [supported markets.](https://developer.mastercard.com/open-banking-europe/documentation/licensed/aiia-enterprise/production/supported-providers/)
 
-Our payments product enables you or your customers to receive payments from a consumer (for example, accept a payment made directly from a bank account in a webshop). Refer to the [Payments Initiation] guide for information on how to receive payments.
+Our payments product enables you or your customers to receive payments from a consumer (for example, accept a payment made directly from a bank account in a webshop). Refer to the [Payments Initiation](https://developer.mastercard.com/open-banking-europe/documentation/licensed/aiia-enterprise/payments/payment-initiation/) guide for information on how to receive payments.
+
+It is easy to get started making payments with our API. Details on how to make your first payment in four simple steps are shown below.
+A test payment can be set up in one of our test banks. It only requires you to sign up to our Developer Portal and start making http requests.
+1. Sign up to our Developer Portal and create an app
+
+Go to [portal.aiia.euopens](https://portal.aiia.eu/#/home) in a new tab and click on the sign-up tab. Once you are signed up, navigate to the app’s page and create an Aiia Enterprise app.
+The client ID and client secret is located on the details page of the app. They are marked in the screenshot below:
+![App](https://github.com/vishalnan/test/blob/main/Payment%20Initiation%20Service%20Provider/Create_App.jpg)
+
+2. Request your first payment
+You can begin your first payment when you have your client ID and client secret. The payment you are about to make will guide the Payer through a payment flow, where the bank and account is chosen. Insert your client ID and client secret in the snippet below and copy it into your terminal:
+
+**Create payment**
+
+| Method | Endpoint                                      | Description                           |
+| ------ | --------------------------------------------- | ------------------------------------- |
+| POST   | `/v1/payments/create`                         |  Create Payment                       |
