@@ -224,3 +224,132 @@ You can begin your first payment when you have your client ID and client secret.
 | Method | Endpoint                                      | Description                           |
 | ------ | --------------------------------------------- | ------------------------------------- |
 | POST   | `/v1/payments/create`                         |  Create Payment                       |
+
+```bash
+curl -X POST \
+  https://api.nordicapigateway.com/v1/payments/create \
+  -H 'Content-Type: application/json' \
+  -H 'X-Client-Id: <CLIENT_ID>' \
+  -H 'X-Client-Secret: <CLIENT_SECRET>' \
+  -d '{
+        "redirectUrl": "https://yourredirecturl.com",
+        "language": "en",
+        "userHash": "test-user-hash",
+        "request": {
+            "paymentMethod": {
+                "type": "Domestic"
+            },
+            "message": "This is the text that appears to the receiver",
+            "transactionText": "This is the text that will appear in the payers own bank",
+            "destination": {
+                "name": "Payment Receiverson",
+                "iban": {
+                    "ibanNumber": "FI9520000123456789"
+                }
+            },
+            "amount": {
+                "value": 1.00,
+                "currency": "EUR"
+            },
+            "execution": {
+                "type": "Instant"
+            }
+        }
+      }'
+```
+To understand all details of creating a [payment request](https://developer.mastercard.com/open-banking-europe/documentation/licensed/aiia-enterprise/payments/requesting-payments/) refer to the payment request section.
+
+3. **Authorise the payment**
+The payment request that you initiated above returns a response body that contains a redirect URL and a payment ID:
+
+```json
+{
+  "redirectUrl": "https://api.nordicapigateway.com/v1/payments/start?startToken=ugAAAAVDaXBoZXJ0ZXh0AIAAAAAAhDuLI4%2Fm6f8FUGRIpPSMCwP5hB1Aykvr4AKLKjGU03zzdYtdb1%2BFA1muVTMlCKssCfKMFmHsmnaeZ1tQ1Sevc%2Bx31CvyC5ALiltUehdevpc3zlhcIh8DSSzHXbJRP1PTGtbhTzwBu9m7Y2zMUtEaSaZQBpk%2FiGk0AjqwngCohQUFSXYAEAAAAACmRQHuI2P2D8%2Bthiu0dIZkEEtleUlkAAAAAAAA&paymentId=153fb3b0-52ec-4fdc-896e-3e67f21fdfad",
+  "paymentId": "153fb3b0-52ec-4fdc-896e-3e67f21fdfad"
+}
+```
+
+Copy and paste the redirect URL into your browser and walk through the payments flow.
+Note:Choose the bank “Test bank with data #14 EUR”, as this is a EURO account and you chose to make a EUR payment. Type anything in the fields of username and password. Once you reach the screen where you have to confirm payment, type six random characters.
+
+**4. What is the status of my payment?**
+You also received a payment ID in the request body that uniquely identifies the payment you have started. You need this ID when querying the payment status.
+Refresh payment status
+| Method | Endpoint                                      | Description                           |
+| ------ | --------------------------------------------- | ------------------------------------- |
+| POST   | `/v1/payments/{paymentId}/refresh-status`     |  Refresh Payment Status               |
+
+```bash
+curl -X POST \
+  https://api.nordicapigateway.com/v1/payments/{paymentId}/refresh-status \
+  -H 'Content-Type: application/json' \
+  -H 'X-Client-Id: <CLIENT_ID>' \
+  -H 'X-Client-Secret: <CLIENT_SECRET>' \
+  -d '{}'
+```
+The response will show you what status your payment is in:
+
+```json
+{ 
+   "payment": { 
+      "paymentId": "55d68cb8-0bf7-4e12-a78e-70ba1f47a084",
+      "userHash": "test-user-hash",
+      "providerId": "TestDataBank14",
+      "request": { 
+         "sourceAccountId": "81U1EZ8hqrV4nkYI9-VQxSlL_obbdLqxvZgIbw1Ou5A.73213de47f4a",
+         "destination": { 
+            "bban": null,
+            "iban": { 
+               "ibanNumber": "FI9520000123456789"
+            },
+            "ownAccount": null,
+            "name": "Payment Receiverson"
+         },
+         "amount": { 
+            "value": 1.0,
+            "currency": "EUR"
+         },
+         "execution": { 
+            "type": "Instant",
+            "date": null
+         },
+         "message": "This is the text that appears to the receiver",
+         "transactionText": "This is the text that will appear in the payers own bank",
+         "endToEndId": null,
+         "reference": null,
+         "identifiers": null
+      },
+      "status": { 
+         "terminal": true,
+         "code": "Succeeded",
+         "lastUpdated": "2019-12-04T14:10:47.4687221+00:00",
+         "details": null
+      },
+      "state": "Succeeded",
+      "created": "2019-12-04T14:10:13+00:00",
+      "source": { 
+         "bban": { 
+            "bankCode": "0013",
+            "accountNumber": "110127523"
+         },
+         "iban": null,
+         "ownAccount": null,
+         "name": null
+      },
+      "execution": { 
+         "type": "Instant",
+         "date": null,
+         "fee": "Unknown",
+         "feeAmount": null
+      },
+      "message": "This is the text that appears to the receiver",
+      "transactionText": "This is the text that will appear in the payers own bank",
+      "identifiers": { 
+
+      }
+   }
+}
+```
+
+The response shows that in this case the payment has been successfully executed by the ASPSP.
+
