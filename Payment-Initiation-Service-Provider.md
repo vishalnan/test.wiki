@@ -104,3 +104,26 @@ curl -X POST \
         "code": "<CODE>"
       }'
 ```
+## NOTE:
+A code can only be used once and expires after one minute.
+The response contains an accessToken and loginToken. Refer to Authentication – [Login flows](https://developer.mastercard.com/open-banking-europe/documentation/licensed/aiia-enterprise/connect/login-flows/) to read more about the response details.
+
+Here is an example of a successful response:
+
+```json
+{
+  "session": {
+      "expires": "2019-01-24T08:35:21.939+00:00",
+      "accessToken": "mgAAAAVDaXBoZXJ0ZXh0AGAAAAAALSNU1nfT+gOvGFAtSZHhwgdL++Dnq0981PFQV35o3dAImrq42gAdRmlLcbwgCOTxR7FPkosg4STr0+u+K2H7DNVwZLYD5s//I4S++1YW4bZQ49u6d+27g2CLWLxsYI2jBUl2ABAAAAAABrc/TGEcdOqFb5vLVhvVbRBLZXlJZAAAAAAAAA=="
+  },
+  "login": {
+      "providerId": "DemoBank",
+      "expires": "2019-07-26T08:25:24.3904945Z",
+      "loginToken": "-ELT2-CgQAAAVDaXBoZXJ0ZXh0ANADAAAAC6nGeeNX3WTJ/laeqzFXLqAXI9kQk0qOHhYlOjGlh3z/OSIgyztxt0Gam8aLCWkeKlr3PExieK2rxvIwiTuMsONqcglFJ3UilNU9jey4QFeGTPAOZ+b7b/U7t5pRGC6HIGSeMnMkLa1eOkICzWBK3yWGdQ2iAtJAz6XtL6R+X+BHWihiTi1jKTThGtJftZj386wTIjECB9rqurJ/MSsOGLw3LH2neQr0hvd+EC+r8SjMcj62tCANV5qJu/SCASE+8M+nqIDwicXBv19BeZ0mlGZrynmw1Tswf56ZM8QcG6NIFBr4W3WQH4s2dxxtCeod8SA02BkRmEo1BOSGB+KTj3Uo0dF2jACWuHhrdCgWwlkW+Gf0CHqYQ9SPxyQpyMyAXAVHmA3744XelyZ37xK6elCweAFsXI6kg2LginiOLBf05Vgj3qyRZbZKqNMubLiZLt+pd3xsoE+Ye4419I5TQ7UhJWvBBB44+8KqeFDbf39vuMZYr/cBzypOUzY28w8NiHI4QrkUIvjJr932Bkm+Iquc5VsVFIoxHGhd44bHe9TGUG5SJw6oj/NH8lI/8Jjz1Ub7tx6QH1kAF6Ak25+Kp6eZEmiBR6WRw77Br8DX6AEhTVCZjXHTH6k5z5Kj0qf+KbGjrosfm84t93V286bWhPRVh+SEVbYYtnQEoFBNfe6JcEcQCdcdkt/Nr1uqDLUk+AnocOXZN3keX9hMOwlWi6M7k/CLS4XtsyXoah5W881V3fpYf1oXwc2e6uvOTOw2XvM8ZGu1tdethK/FVNN0E9xEGoeCmEczD1gTp7d6XPBYYXX8aLYbmc9iBtnda63XevC5LDMzccAd0pJlDN/1HQ1G9CFrQVboGbG+7UpA2+E30NY4/ijnKrFYhuu6RQqSZ4w0mKEkhsN75oIvnUFJVNW4WWQQmaGlyYkYKoVwyevBJoIma6ni9guPZ6OY60+ZZbPS0IM3/A7b1i9IHMddS413ZZF+iHgB5zq9fkuq+uMQRPVCmjty22DdcVSpg6egDrj/3Y+jUl0tRehYF7tS4cwmzpQX/1DHmQs/IygxTrHoy8V0THHOFnRnWL+CeTU3pYkVRQ6GdZMzB4p3uc50nDIH4jbtyh19Yh8urDc8zlBFBjbKi/0rN9AiYTr1/PPD7WcXhqTQ6fJBk4QKlA5BbuOtXitW9PlRD5fwzL6I5HjDDlG5EZ0BHWu/8MvuLwUXUetJdexh9xYJdeCLWc4PM2IevRYVkOI1BQZok02pKinlAPnLnViPefJPA0CYfmqwOGJnpcYsh6Tb309NCjYhZwVJdgAQAAAAAN+tbV+1TCiMlNggDuoGm8UQS2V5SWQAAAAAAAA=",
+      "supportsUnattended": true,
+      "label": "DemoBank 1/24/2019 8:25:24 AM",
+      "subjectId": "19fbe4ec7edfc9608c9a289950700d1113b12d299ea7daeaccb3aab4b71265c0"
+  },
+  "providerId": "DemoBank"
+}
+```
