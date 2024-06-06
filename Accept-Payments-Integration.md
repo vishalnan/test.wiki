@@ -90,3 +90,49 @@ After that send the request.
 
 ![code_exchange1](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/code_Exchange1.jpg)
 
+After that you we required some details from account for creating the accept payment.
+
+![List_Accounts](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/List_Accounts.jpg)
+
+![Create_Accept_Payment](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Create_Accept_Payment.jpg)
+
+We required destinationId From account details.  
+And get redirectUrl from aiia portal.
+
+![redirect_url](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/redirect_url.jpg)
+
+
+## Request a Payment
+
+After the initial onboarding, you are ready to start creating payments using the **Create Accept Payment** endpoint.
+
+| Parameter     | Description                                                                                                                                             |
+|---------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| amount        | The payment amount in the specified currency.                                                                                                           |
+| currency      | The payment currency. 3 char ISO 4217 currency code.                                                                                                    |
+| destinationId | The Destination ID that will receive the payment.                                                                                                       |
+| reference     | A reference contains a string that allows the Payer and the payee to uniquely identify the payment. The interpretation of the reference field depends on which scheme was chosen. For some schemes, it is a freestyle transaction text, for others, it needs to follow a specific format. |
+
+
+![Create_Accept_Payment_Response](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Create_Accept_Payment_Response.jpg)
+
+After successfully creating a payment, Aiia Pay will reply with: 
+
+A payment authorization link, which will be used in the next step. 
+
+A payment id, which can be used to get the payment status.
+
+![Payment](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Payment.jpg)
+
+![Select_Bank_For_Pay](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Select_Bank_For_Pay.jpg)
+
+![Test Bank](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Test_Bank.jpg)
+
+![Payment_sucessful](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Payment_sucessful.jpg)
+
+![PaymentID](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/PaymentID.jpg)
+
+
+
+
+
