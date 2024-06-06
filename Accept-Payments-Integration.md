@@ -20,3 +20,73 @@ Follow these steps to set up and run the Postman collection:
 4. **Importing the Environment**
     - An environment called **Mastercard Open Banking EU Environment - Demo** is also imported.
     - You can switch to it by clicking on the drop-down in the top left of the Postman window and selecting the environment with the aforementioned name.
+![Environment](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Environment1.jpg)
+
+**Disable Automatically Follow Redirects**
+    - Go to the Postman settings page to do this.
+
+6. **Make the First Request to OAuth2 Connect**
+    - The response will be a 302 redirect.
+    - Go to the response view at the bottom, click on the **Headers** tab, copy the URL in the **Location** header tab and navigate to it in the browser. This will start the Connect Flow.
+    - When complete, you will be redirected to your configured redirect URL with a query parameter called `code`, see example below, you need the code in the next step.
+
+
+### Additional Steps
+
+#### Step 1: Get an API Key
+
+As an integrator, you need to register for Aiia Pay through the Developer Portal and acquire a **ClientId** and **Client Secret**. The detailed flow is described in the step **Get your credentials** of the [Getting started guide.](https://developer.mastercard.com/open-banking-europe/documentation/unlicensed/aiia-pay/accept-payments/quickstart/) You only need the **ClientId** and **Client Secret** to continue to the next step.
+
+#### Step 2: Onboard a Payment Destination
+
+- Follow the instructions provided in the Aiia Pay documentation to onboard a payment destination.
+## Initialize
+
+### GET /v1/oauth/connect
+
+| Method | Endpoint               | Description                   |
+|--------|-------------------------|------------------------------|
+| GET    | /v1/oauth/connect       | Initialize OAuth2 connection |
+
+![Connect](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Connect.jpg)
+
+Copy that URL and hit on browser After that open one window 
+
+![Open_Banking](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Open_Banking.jpg)
+
+![Choose_Bank](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Choose_Bank.jpg)
+
+![Choose_Bank](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Demo_Bank.jpg)
+
+![Select_Account](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Select_Account.jpg)
+
+![Select_Accounts](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Select_Accounts.jpg)
+
+![email](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/email.jpg)
+
+![Verify_email](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Verify_email.jpg)
+
+![Sucessful_Onboarding](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Sucessful_Onboarding.jpg)
+
+![code](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/code.jpg)
+
+### Copy that URL one and do separate the code ex. 
+
+https://oauth.pstmn.io/v1/browser-callback?code=ygAAAAVDaXBoZXJ0ZXh0AJAAAAAAlBglr4g8QThwrl7WmStWjSjgERzcsptVCVVeS0DtWtJNCaD5%2B8XfLrC6FN21CDL2h0lqFlTx7yT0AlyvMp5mXrBJ3uWMZWhst6CerCEF5mzElEDQoXpFOYYjfY6WjN7Cy7FtrFy%2Fm22eBMfcmxyjNYuA%2FbQbMT9AFZuZyE80C8QYsghvk3p%2BD9zNBIAA8IQXBUl2ABAAAAAAsea1XLFg9DkUe5pKy0AUqhBLZXlJZAAAAAAAAA%3D%3D&consentId=02bf2a7a-a601-49e0-9cf4-6da77903ae81
+
+Take that code and decode that code from [here](https://www.urldecoder.org/)
+
+![decode](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/decode.jpg)
+
+### Copy that decode code and paste it  here  till “==” operator  
+
+ygAAAAVDaXBoZXJ0ZXh0AJAAAAAAlBglr4g8QThwrl7WmStWjSjgERzcsptVCVVeS0DtWtJNCaD5+8XfLrC6FN21CDL2h0lqFlTx7yT0AlyvMp5mXrBJ3uWMZWhst6CerCEF5mzElEDQoXpFOYYjfY6WjN7Cy7FtrFy/m22eBMfcmxyjNYuA/bQbMT9AFZuZyE80C8QYsghvk3p+D9zNBIAA8IQXBUl2ABAAAAAAsea1XLFg9DkUe5pKy0AUqhBLZXlJZAAAAAAAAA==    
+
+get that code and paste in body "code":"---"
+
+![code_exchange](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/code_exchange.jpg)
+
+After that send the request. 
+
+![code_exchange1](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/code_Exchange1.jpg)
+
