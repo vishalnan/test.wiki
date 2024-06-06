@@ -132,7 +132,47 @@ A payment id, which can be used to get the payment status.
 
 ![PaymentID](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/PaymentID.jpg)
 
+### After that take that payment id and check the payment status.
 
+![Get_Payment_Status](https://github.com/vishalnan/test/blob/main/Accept%20Payments%20integration/Get_Payment_Status.jpg)
 
-
-
+After that you give the one response  
+Ex.
+```json
+{
+    "destinationId": "5b0d365a-b502-4609-9d5a-40c7be033e2e",
+    "schemeId": "DanishDomesticCreditTransfer",
+    "amount": 100.0,
+    "currency": "DKK",
+    "createdAt": "2024-05-30T10:18:06.885507100Z",
+    "id": "20240530.4z6gw49ewjyrucs4q4dgjcmbey",
+    "reference": "1234567890",
+    "identifier": null,
+    "endToEndReference": null,
+    "sourceAccount": null,
+    "status": {
+        "code": "Initiated",
+        "lastUpdated": "2024-05-30T10:21:49.7181676+00:00",
+        "events": [
+            {
+                "code": "Requested",
+                "timestamp": "2024-05-30T10:18:06.932949500Z"
+            },
+            {
+                "code": "Authorized",
+                "timestamp": "2024-05-30T10:21:33.415112700Z"
+            },
+            {
+                "code": "Initiated",
+                "timestamp": "2024-05-30T10:21:50.123476200Z"
+            }
+        ],
+        "details": {
+            "reason": "Initiated",
+            "description": "The payment initiation was accepted by the bank.",
+            "messageToPayer": "You have successfully authorized the payment."
+        }
+    },
+    "date": null
+}
+```
